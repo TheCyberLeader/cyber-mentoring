@@ -100,7 +100,7 @@ export default function Goals() {
       </p>
 
       {/* Pre-fill hint */}
-      {profile.targetRole && roles[profile.targetRole] && !form.targetJobTitle && (
+      {profile?.targetRole && roles[profile.targetRole] && !form.targetJobTitle && (
         <div className="rounded-lg border border-purple/30 bg-purple/5 p-4 mb-8 text-sm text-dark/70">
           Your profile target role is{" "}
           <strong className="text-navy">{roles[profile.targetRole].label}</strong>.

@@ -12,12 +12,14 @@ const ACCENT = [244, 121, 32];
 
 let cachedLogo = null;
 
-/** Fetch and cache the chapter logo as a data URL for PDF embedding. */
+/** Fetch and cache the chapter logo as a data URL for PDF embedding. Returns null if there is no usable logo. */
 async function loadLogo() {
   if (cachedLogo) return cachedLogo;
+  if (!config.logoHorizontal) return null;
   try {
     const response = await fetch(config.logoHorizontal);
     const blob = await response.blob();
+    if (!response.ok || !blob.type.startsWith("image/")) return null;
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onloadend = () => {
